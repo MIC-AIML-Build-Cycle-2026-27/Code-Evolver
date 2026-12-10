@@ -1,0 +1,145 @@
+{
+  "run_id": "run-002",
+  "status": "complete",
+  "repo_url": "https://github.com/pallets/flask",
+  "commit": "a1b2c3d",
+  "objective": "Reduce duplicate database calls",
+  "selected_proposal_id": "p1",
+  "proposals": [
+    {
+      "id": "p1",
+      "title": "Cache repeated user lookups",
+      "rationale": "get_user() is called several times per request with the same id. Caching the result per request removes the duplicate queries.",
+      "affected_files": [
+        { "path": "src/flask/app.py", "start_line": 120, "end_line": 148 },
+        { "path": "src/flask/helpers.py", "start_line": 30, "end_line": 55 }
+      ],
+      "proposed_change": "Add a per-request cache dictionary and check it before querying.",
+      "risks": [
+        "Stale data if the user changes mid-request",
+        "Extra memory per request"
+      ],
+      "validation_steps": [
+        "Run the existing test suite",
+        "Count queries per request before and after"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Batch queries with one JOIN",
+      "rationale": "Orders and users are fetched in separate loops. One JOIN query replaces many small ones.",
+      "affected_files": [
+        { "path": "src/flask/views.py", "start_line": 60, "end_line": 95 }
+      ],
+      "proposed_change": "Replace the loop of single queries with one JOIN query.",
+      "risks": [
+        "Larger query is harder to read",
+        "May change result ordering"
+      ],
+      "validation_steps": [
+        "Compare output before and after",
+        "Run integration tests"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Add a shared cache layer",
+      "rationale": "The same reference data is read on every request. A shared cache with a time limit avoids repeated reads.",
+      "affected_files": [
+        { "path": "src/flask/config.py", "start_line": 10, "end_line": 28 },
+        { "path": "src/flask/cache.py", "start_line": 1, "end_line": 40 }
+      ],
+      "proposed_change": "Introduce a small cache module with a 60 second expiry.",
+      "risks": [
+        "New module to maintain",
+        "Cache invalidation bugs"
+      ],
+      "validation_steps": [
+        "Unit test cache hits and expiry",
+        "Run the full test suite"
+      ]
+    }
+  ],
+  "execution": {
+    "proposal_id": "p1",
+    "diff": "--- a/src/flask/app.py\n+++ b/src/flask/app.py\n@@ -120,6 +120,10 @@\n-    user = get_user(uid)\n+    if uid not in _cache:\n+        _cache[uid] = get_user(uid)\n+    user = _cache[uid]",
+    "exit_code": 1,
+    "stdout": "collected 12 items\n9 passed, 3 failed in 4.1s",
+    "stderr": "FAILED tests/test_app.py::test_user_cache - AssertionError: expected 1 query, got 3\nFAILED tests/test_app.py::test_cache_reset - KeyError: 'uid'\nFAILED tests/test_views.py::test_order_list - AssertionError: stale data returned",
+    "tests_passed": 9,
+    "tests_failed": 3,
+    "duration_seconds": 4.1
+  }
+}{
+  "run_id": "run-001",
+  "status": "complete",
+  "repo_url": "https://github.com/pallets/flask",
+  "commit": "a1b2c3d",
+  "objective": "Reduce duplicate database calls",
+  "selected_proposal_id": "p1",
+  "proposals": [
+    {
+      "id": "p1",
+      "title": "Cache repeated user lookups",
+      "rationale": "get_user() is called several times per request with the same id. Caching the result per request removes the duplicate queries.",
+      "affected_files": [
+        { "path": "src/flask/app.py", "start_line": 120, "end_line": 148 },
+        { "path": "src/flask/helpers.py", "start_line": 30, "end_line": 55 }
+      ],
+      "proposed_change": "Add a per-request cache dictionary and check it before querying.",
+      "risks": [
+        "Stale data if the user changes mid-request",
+        "Extra memory per request"
+      ],
+      "validation_steps": [
+        "Run the existing test suite",
+        "Count queries per request before and after"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Batch queries with one JOIN",
+      "rationale": "Orders and users are fetched in separate loops. One JOIN query replaces many small ones.",
+      "affected_files": [
+        { "path": "src/flask/views.py", "start_line": 60, "end_line": 95 }
+      ],
+      "proposed_change": "Replace the loop of single queries with one JOIN query.",
+      "risks": [
+        "Larger query is harder to read",
+        "May change result ordering"
+      ],
+      "validation_steps": [
+        "Compare output before and after",
+        "Run integration tests"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Add a shared cache layer",
+      "rationale": "The same reference data is read on every request. A shared cache with a time limit avoids repeated reads.",
+      "affected_files": [
+        { "path": "src/flask/config.py", "start_line": 10, "end_line": 28 },
+        { "path": "src/flask/cache.py", "start_line": 1, "end_line": 40 }
+      ],
+      "proposed_change": "Introduce a small cache module with a 60 second expiry.",
+      "risks": [
+        "New module to maintain",
+        "Cache invalidation bugs"
+      ],
+      "validation_steps": [
+        "Unit test cache hits and expiry",
+        "Run the full test suite"
+      ]
+    }
+  ],
+  "execution": {
+    "proposal_id": "p1",
+    "diff": "--- a/src/flask/app.py\n+++ b/src/flask/app.py\n@@ -120,6 +120,10 @@\n-    user = get_user(uid)\n+    if uid not in _cache:\n+        _cache[uid] = get_user(uid)\n+    user = _cache[uid]",
+    "exit_code": 0,
+    "stdout": "collected 12 items\n12 passed in 3.2s",
+    "stderr": "",
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "duration_seconds": 3.2
+  }
+}
