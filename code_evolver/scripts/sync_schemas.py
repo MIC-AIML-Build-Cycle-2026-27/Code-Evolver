@@ -11,8 +11,8 @@ Usage:
 """
 
 import json
-import sys
 import os
+import sys
 from pathlib import Path
 
 # Add project root to sys.path
@@ -28,13 +28,13 @@ try:
     from code_evolver.py.schemas import (
         ArtifactHeader,
         ArtifactManifest,
-        Coverage,
+        BridgePacket,
         CapabilitiesMatrix,
+        CitationGateResult,
+        Coverage,
         LanguageCapabilities,
         SnapshotHash,
         SnapshotValidation,
-        BridgePacket,
-        CitationGateResult,
     )
 except ImportError as e:
     print(f"FATAL: Cannot import schemas — {e}", file=sys.stderr)
@@ -93,8 +93,8 @@ def generate_validator_js(schemas: dict) -> str:
         "const SCHEMAS = {",
     ]
 
-    for name in schemas:
-        lines.append(f"  {name}: {json.dumps(schemas[name], indent=2).replace(chr(10), chr(10) + '  ')},")
+    for name, schema in schemas.items():
+        lines.append(f"  {name}: {json.dumps(schema, indent=2).replace(chr(10), chr(10) + '  ')},")
     lines.extend([
         "}",
         "",
@@ -249,10 +249,10 @@ def main():
     validator_path = GENERATED_DIR / "validators.mjs"
     with open(validator_path, "w", encoding="utf-8") as f:
         f.write(validator_code)
-    print(f"  OK src/generated/validators.mjs")
+    print("  OK src/generated/validators.mjs")
 
     # Verify validators.mjs parses
-    print(f"\nAll schemas compiled successfully.")
+    print("\nAll schemas compiled successfully.")
     print(f"  schemas/: {SCHEMAS_DIR.resolve()}")
     print(f"  validators: {validator_path.resolve()}")
 

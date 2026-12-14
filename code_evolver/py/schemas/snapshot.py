@@ -5,8 +5,8 @@ Supports Git-pinned (ask, explain-impact) and working-tree (codev) snapshots.
 Every snapshot_hash is a sha256 hex digest enabling content-addressable storage.
 """
 
+
 from pydantic import BaseModel, Field
-from typing import Optional, List
 
 
 class SnapshotHash(BaseModel):
@@ -26,7 +26,7 @@ class SnapshotHash(BaseModel):
         ..., pattern=r"^(git_pinned|working_tree)$",
         description="How the hash was computed",
     )
-    inputs: List[str] = Field(
+    inputs: list[str] = Field(
         ..., min_length=1,
         description="Human-readable list of inputs included in the hash (for debugging)",
     )
@@ -48,7 +48,7 @@ class GitPinnedSnapshot(BaseModel):
         ..., min_length=1, max_length=50,
         description="Version string from pyproject.toml or package.json",
     )
-    config_hashes: List[str] = Field(
+    config_hashes: list[str] = Field(
         default_factory=list,
         description="Sorted sha256 hashes of config files (pyproject.toml, tsconfig*.json, package.json, lockfiles)",
     )
@@ -85,7 +85,7 @@ class WorkingTreeSnapshot(BaseModel):
     Uses the same exclusion rules as src/snapshot.mjs.
     """
 
-    entries: List[WorkingTreeEntry] = Field(
+    entries: list[WorkingTreeEntry] = Field(
         ..., max_length=3000,
         description="Sorted list of (rel_path, lf_sha256, mode) for every included file",
     )
@@ -106,15 +106,15 @@ class SnapshotValidation(BaseModel):
     valid: bool = Field(
         ..., description="True if Python and Node.js computed the same snapshot_hash",
     )
-    python_hash: Optional[str] = Field(
+    python_hash: str | None = Field(
         default=None, min_length=64, max_length=64, pattern=r"^[a-f0-9]{64}$",
         description="Hash computed by Python",
     )
-    node_hash: Optional[str] = Field(
+    node_hash: str | None = Field(
         default=None, min_length=64, max_length=64, pattern=r"^[a-f0-9]{64}$",
         description="Hash computed by Node.js",
     )
-    mismatch_reason: Optional[str] = Field(
+    mismatch_reason: str | None = Field(
         default=None, max_length=2000,
         description="Human-readable explanation of any hash mismatch",
     )

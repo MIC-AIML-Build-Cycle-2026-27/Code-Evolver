@@ -11,38 +11,21 @@ Usage:
 """
 
 import argparse
-import hashlib
 import json
 import os
-import sys
-import time
 import sqlite3
-from pathlib import Path
-from typing import Optional
+import time
 
 import libcst as cst
 import networkx as nx
 from libcst.helpers import get_full_name_for_node
 
 from code_evolver.py.cpg_schema import (
+    EDGE_AST,
+    EDGE_CALLS,
+    EDGE_CONTROL_FLOW,
     GRAPH_SQL_DDL,
     canonical_node_id,
-    EDGE_AST,
-    EDGE_CONTROL_FLOW,
-    EDGE_CONTROL_DEPENDENCE,
-    EDGE_DATA_FLOW_DEF,
-    EDGE_DATA_FLOW_USE,
-    EDGE_DATA_FLOW_PHI,
-    EDGE_CALLS,
-    EDGE_DECLARATION,
-    EDGE_IMPORT,
-    EDGE_CONTAINS,
-    CFG_TRUE_BRANCH,
-    CFG_FALSE_BRANCH,
-    CFG_LOOP_BACK,
-    CFG_FALLTHROUGH,
-    CFG_EXCEPTION_EDGE,
-    ALL_EDGE_TYPES,
 )
 
 ANALYZER_VERSION = "0.1.0"
@@ -176,7 +159,8 @@ class CpgBuilder:
                 break
             try:
                 tree = cst.parse_module(source)
-            except Exception as e:
+            # Keep the rest of the graph available if a file cannot be parsed.
+            except Exception as e:  # noqa: BLE001
                 self.coverage_gaps.append(f"LibCST parse error {rel_path}: {e}")
                 continue
 
@@ -329,7 +313,7 @@ class CpgBuilder:
 
     # ── Manifest ─────────────────────────────────────────────────────────────
 
-    def write_manifest(self, snapshot_hash: str, base_snapshot_hash: Optional[str] = None):
+    def write_manifest(self, snapshot_hash: str, base_snapshot_hash: str | None = None):
         """Write manifest.json for the published snapshot."""
         manifest = {
             "header": {
@@ -375,7 +359,7 @@ class _CstNodeEmitter(cst.CSTVisitor):
         self.builder = builder
         self.rel_path = rel_path
         self.language = language
-        self._parent_stack: list[Optional[str]] = [None]
+        self._parent_stack: list[str | None] = [None]
 
     def on_visit(self, node: cst.CSTNode) -> bool:
         if self.builder.node_count >= self.builder.max_nodes:
@@ -415,7 +399,7 @@ class _CstNodeEmitter(cst.CSTVisitor):
             self._parent_stack.pop()
 
     @staticmethod
-    def _extract_symbol(node: cst.CSTNode) -> Optional[str]:
+    def _extract_symbol(node: cst.CSTNode) -> str | None:
         """Extract a symbol name from a CST node, if applicable."""
         if isinstance(node, cst.FunctionDef):
             return node.name.value

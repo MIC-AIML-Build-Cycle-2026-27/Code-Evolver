@@ -17,7 +17,6 @@ Edge types:
   CONTAINS         — file → top-level node
 """
 
-from typing import Optional
 
 # ── Edge type constants ──────────────────────────────────────────────────────
 
@@ -108,7 +107,7 @@ CREATE TABLE IF NOT EXISTS cpg_metadata (
 """
 
 
-def canonical_node_id(rel_path: str, line_start: int, symbol: Optional[str]) -> str:
+def canonical_node_id(rel_path: str, line_start: int, symbol: str | None) -> str:
     """Generate a deterministic canonical CPG node ID.
 
     Uses sha256 of (rel_path + line_start + (symbol or '')) so the same

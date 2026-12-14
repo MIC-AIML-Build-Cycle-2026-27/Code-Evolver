@@ -6,8 +6,8 @@ The Node.js RAG system reads this to dynamically re-normalize ranking weights
 when certain signals are absent.
 """
 
+
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class LanguageCapabilities(BaseModel):

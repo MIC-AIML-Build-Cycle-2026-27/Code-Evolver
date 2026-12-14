@@ -5,37 +5,44 @@ Every artifact inherits ArtifactHeader. Compile to JSON Schema via:
     scripts/sync_schemas.py  →  schemas/*.schema.json  →  src/generated/validators.mjs
 """
 
-from code_evolver.py.schemas.artifact_header import ArtifactHeader, Coverage, ArtifactManifest
-from code_evolver.py.schemas.capabilities import LanguageCapabilities, CapabilitiesMatrix
-from code_evolver.py.schemas.snapshot import (
-    SnapshotHash,
-    GitPinnedSnapshot,
-    WorkingTreeEntry,
-    WorkingTreeSnapshot,
-    SnapshotValidation,
+from code_evolver.py.schemas.artifact_header import (
+    ArtifactHeader,
+    ArtifactManifest,
+    Coverage,
 )
 from code_evolver.py.schemas.bridge import (
+    AliasTable,
     BridgePacket,
     BridgeResponse,
-    VerifiedResolutionSchema,
-    AliasTable,
     CitationGateResult,
+    VerifiedResolutionSchema,
+)
+from code_evolver.py.schemas.capabilities import (
+    CapabilitiesMatrix,
+    LanguageCapabilities,
+)
+from code_evolver.py.schemas.snapshot import (
+    GitPinnedSnapshot,
+    SnapshotHash,
+    SnapshotValidation,
+    WorkingTreeEntry,
+    WorkingTreeSnapshot,
 )
 
 __all__ = [
+    "AliasTable",
     "ArtifactHeader",
-    "Coverage",
     "ArtifactManifest",
-    "LanguageCapabilities",
-    "CapabilitiesMatrix",
-    "SnapshotHash",
-    "GitPinnedSnapshot",
-    "WorkingTreeEntry",
-    "WorkingTreeSnapshot",
-    "SnapshotValidation",
     "BridgePacket",
     "BridgeResponse",
-    "VerifiedResolutionSchema",
-    "AliasTable",
+    "CapabilitiesMatrix",
     "CitationGateResult",
+    "Coverage",
+    "GitPinnedSnapshot",
+    "LanguageCapabilities",
+    "SnapshotHash",
+    "SnapshotValidation",
+    "VerifiedResolutionSchema",
+    "WorkingTreeEntry",
+    "WorkingTreeSnapshot",
 ]
