@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "package": "tree-sitter-javascript",
+    "version": "0.25.0",
+    "license": "MIT",
+    "file": "tree-sitter-javascript.wasm",
+    "bytes": 411770,
+    "sha256": "5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240"
+  },
+  "python": {
+    "package": "tree-sitter-python",
+    "version": "0.25.0",
+    "license": "MIT",
+    "file": "tree-sitter-python.wasm",
+    "bytes": 457883,
+    "sha256": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47"
+  },
+  "go": {
+    "package": "tree-sitter-go",
+    "version": "0.25.0",
+    "license": "MIT",
+    "file": "tree-sitter-go.wasm",
+    "bytes": 217182,
+    "sha256": "9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7"
+  },
+  "rust": {
+    "package": "tree-sitter-rust",
+    "version": "0.24.0",
+    "license": "MIT",
+    "file": "tree-sitter-rust.wasm",
+    "bytes": 1102547,
+    "sha256": "f65f354215611fd94ad34134b3427eb3d58cbb745df7b6509ba722184db73d57"
+  }
+}

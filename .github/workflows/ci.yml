@@ -114,6 +114,13 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - uses: actions/setup-python@v7
+        if: needs.detect.outputs.python == 'true'
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install Python dependencies for cross-runtime tests
+        if: needs.detect.outputs.python == 'true'
+        run: python -m pip install -r requirements.txt
       # Each script runs only if it is defined in package.json.
       - name: Lint
         run: npm run lint --if-present

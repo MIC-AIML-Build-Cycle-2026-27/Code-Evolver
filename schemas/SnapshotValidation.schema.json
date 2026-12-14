@@ -1,0 +1,62 @@
+{
+  "description": "Result of snapshot validation — used by the cross-runtime contract test.",
+  "properties": {
+    "valid": {
+      "description": "True if Python and Node.js computed the same snapshot_hash",
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "python_hash": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Hash computed by Python",
+      "title": "Python Hash"
+    },
+    "node_hash": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Hash computed by Node.js",
+      "title": "Node Hash"
+    },
+    "mismatch_reason": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-readable explanation of any hash mismatch",
+      "title": "Mismatch Reason"
+    }
+  },
+  "required": [
+    "valid"
+  ],
+  "title": "SnapshotValidation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

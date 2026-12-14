@@ -1,0 +1,33 @@
+{
+  "description": "Coverage scope for the analysis artifact.",
+  "properties": {
+    "status": {
+      "description": "complete if all applicable files were analyzed; partial if gaps exist",
+      "pattern": "^(complete|partial)$",
+      "title": "Status",
+      "type": "string"
+    },
+    "scope": {
+      "description": "Human-readable scope description",
+      "maxLength": 1000,
+      "title": "Scope",
+      "type": "string"
+    },
+    "gaps": {
+      "description": "Reasons for partial coverage, empty if status == complete",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Gaps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "scope"
+  ],
+  "title": "Coverage",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

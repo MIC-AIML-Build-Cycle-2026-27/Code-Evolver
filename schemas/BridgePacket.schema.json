@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "AliasTable": {
+      "description": "Maps short deterministic aliases to canonical IDs.\n\nAliases are assigned by buildBridgePacket() and consumed by\nverifyBridgeResponse(). Never expose raw hashes or paths in the prompt.",
+      "properties": {
+        "chunk_aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map from alias (c1, c2, ...) to canonical chunk hash",
+          "title": "Chunk Aliases",
+          "type": "object"
+        },
+        "ssa_var_aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map from alias (v1, v2, ...) to SSA variable ID",
+          "title": "Ssa Var Aliases",
+          "type": "object"
+        },
+        "z3_proof_aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map from alias (p1, p2, ...) to Z3 proof SHA-256",
+          "title": "Z3 Proof Aliases",
+          "type": "object"
+        },
+        "candidate_aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map from alias (patch1, ...) to candidate patch ID",
+          "title": "Candidate Aliases",
+          "type": "object"
+        }
+      },
+      "required": [
+        "chunk_aliases"
+      ],
+      "title": "AliasTable",
+      "type": "object"
+    }
+  },
+  "description": "The complete packet sent from the pipeline to the LLM bridge.\n\nContains evidence chunks, SSA dataflow chains, Z3 proof certificates,\nand verified candidate patches — all aliased to short identifiers.",
+  "properties": {
+    "snapshot_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "alias_table": {
+      "$ref": "#/$defs/AliasTable"
+    },
+    "system_prompt": {
+      "description": "Safety contract: untrusted data warning + output schema instructions",
+      "title": "System Prompt",
+      "type": "string"
+    },
+    "evidence_chunks": {
+      "description": "Aliased evidence chunks with source path, lines, and annotations",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Evidence Chunks",
+      "type": "array"
+    },
+    "ssa_dataflow_chains": {
+      "description": "Aliased SSA variable definitions and use chains",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Ssa Dataflow Chains",
+      "type": "array"
+    },
+    "z3_proof_certificates": {
+      "description": "Aliased Z3 proof certificates with status and assumptions",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Z3 Proof Certificates",
+      "type": "array"
+    },
+    "verified_candidate_patches": {
+      "description": "Aliased candidate patches that passed SandboxRunner + Z3",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Verified Candidate Patches",
+      "type": "array"
+    },
+    "omitted_chunk_count": {
+      "default": 0,
+      "description": "Number of lowest-ranked chunks omitted to fit budget",
+      "minimum": 0,
+      "title": "Omitted Chunk Count",
+      "type": "integer"
+    },
+    "output_json_schema": {
+      "additionalProperties": true,
+      "description": "JSON Schema that the LLM response must conform to (VerifiedResolutionSchema)",
+      "title": "Output Json Schema",
+      "type": "object"
+    }
+  },
+  "required": [
+    "snapshot_hash",
+    "alias_table",
+    "system_prompt",
+    "evidence_chunks",
+    "output_json_schema"
+  ],
+  "title": "BridgePacket",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "LanguageCapabilities": {
+      "description": "Analysis capabilities available for a single language.",
+      "properties": {
+        "cpg": {
+          "default": false,
+          "description": "Code Property Graph (AST + typed edges) available",
+          "title": "Cpg",
+          "type": "boolean"
+        },
+        "cfg": {
+          "default": false,
+          "description": "Control Flow Graph (TrueBranch, FalseBranch, LoopBack, etc.)",
+          "title": "Cfg",
+          "type": "boolean"
+        },
+        "ssa": {
+          "default": false,
+          "description": "Static Single Assignment form with phi-nodes",
+          "title": "Ssa",
+          "type": "boolean"
+        },
+        "sbfl": {
+          "default": false,
+          "description": "Spectrum-Based Fault Localization (Ochiai/Tarantula) scores",
+          "title": "Sbfl",
+          "type": "boolean"
+        },
+        "z3": {
+          "default": false,
+          "description": "Z3 SMT proofs/invariants on pure-function slices",
+          "title": "Z3",
+          "type": "boolean"
+        },
+        "synthesis": {
+          "default": false,
+          "description": "E-graph candidate synthesis and SandboxRunner verification",
+          "title": "Synthesis",
+          "type": "boolean"
+        }
+      },
+      "title": "LanguageCapabilities",
+      "type": "object"
+    }
+  },
+  "description": "Mapping from language identifier to its analysis capabilities.",
+  "properties": {
+    "python": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "javascript": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "jsx": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "typescript": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "go": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "rust": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "markdown": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    },
+    "config": {
+      "$ref": "#/$defs/LanguageCapabilities"
+    }
+  },
+  "title": "CapabilitiesMatrix",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
