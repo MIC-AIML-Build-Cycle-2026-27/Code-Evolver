@@ -1,0 +1,40 @@
+{
+  "name": "code-evolver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Revision-pinned code retrieval and evidence-backed TypeScript impact explanations.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./src/api.mjs",
+  "exports": {
+    ".": "./src/api.mjs",
+    "./cli": "./src/cli.mjs",
+    "./server": "./src/server.mjs"
+  },
+  "bin": {
+    "code-evolver": "./src/cli.mjs",
+    "codev": "./interactive/codev.mjs"
+  },
+  "files": [
+    "src/",
+    "interactive/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.mjs",
+    "serve": "node src/server.mjs",
+    "demo": "node ./examples/demo.mjs",
+    "eval": "node ./examples/evaluate.mjs"
+  },
+  "dependencies": {
+    "tree-sitter-go": "0.25.0",
+    "tree-sitter-javascript": "0.25.0",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-rust": "0.24.0",
+    "typescript": "5.9.3",
+    "web-tree-sitter": "0.27.2"
+  }
+}

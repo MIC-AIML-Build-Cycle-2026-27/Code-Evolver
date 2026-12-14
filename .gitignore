@@ -105,3 +105,18 @@ Thumbs.db
 # ------------------------------------------------------------------
 *.log
 logs/
+
+# Code Evolver local state and generated artifacts
+.npm-cache/
+.smoke-*/
+.npmrc
+.code-evolverrc
+opencode.json
+.code-evolver/
+.code-evolver-manifest.json
+.analysis_artifacts/
+.analysis_artifacts_*/
+.analysis_cpg_test_*/
+build-history.ps1
+*.pyc
+*.pyo

@@ -1,0 +1,55 @@
+{
+  "description": "Result of the deterministic citation gate (verifyBridgeResponse).",
+  "properties": {
+    "valid": {
+      "description": "True if all citations passed verification",
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "status": {
+      "pattern": "^(certified|repair_needed|rejected)$",
+      "title": "Status",
+      "type": "string"
+    },
+    "resolved_payload": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resolved Payload"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "repair_prompt_hint": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repair Prompt Hint"
+    }
+  },
+  "required": [
+    "valid",
+    "status"
+  ],
+  "title": "CitationGateResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,36 @@
+{
+  "description": "Represents a computed snapshot hash with its mode and inputs.\n\nThe hash is:\n  Git-pinned:  sha256(git_tree_oid + \"\\0\" + analyzer_version + \"\\0\" + sorted_config_hashes)\n  Working-tree: Sorted Merkle hash of (rel_path, lf_sha256, mode) over filtered files",
+  "properties": {
+    "hex": {
+      "description": "sha256 hex digest",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Hex",
+      "type": "string"
+    },
+    "mode": {
+      "description": "How the hash was computed",
+      "pattern": "^(git_pinned|working_tree)$",
+      "title": "Mode",
+      "type": "string"
+    },
+    "inputs": {
+      "description": "Human-readable list of inputs included in the hash (for debugging)",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "hex",
+    "mode",
+    "inputs"
+  ],
+  "title": "SnapshotHash",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

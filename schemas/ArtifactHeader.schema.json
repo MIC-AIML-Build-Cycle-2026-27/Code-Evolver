@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "CapabilitiesMatrix": {
+      "description": "Mapping from language identifier to its analysis capabilities.",
+      "properties": {
+        "python": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "javascript": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "jsx": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "typescript": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "go": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "rust": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "markdown": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        },
+        "config": {
+          "$ref": "#/$defs/LanguageCapabilities"
+        }
+      },
+      "title": "CapabilitiesMatrix",
+      "type": "object"
+    },
+    "Coverage": {
+      "description": "Coverage scope for the analysis artifact.",
+      "properties": {
+        "status": {
+          "description": "complete if all applicable files were analyzed; partial if gaps exist",
+          "pattern": "^(complete|partial)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "scope": {
+          "description": "Human-readable scope description",
+          "maxLength": 1000,
+          "title": "Scope",
+          "type": "string"
+        },
+        "gaps": {
+          "description": "Reasons for partial coverage, empty if status == complete",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Gaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "scope"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "LanguageCapabilities": {
+      "description": "Analysis capabilities available for a single language.",
+      "properties": {
+        "cpg": {
+          "default": false,
+          "description": "Code Property Graph (AST + typed edges) available",
+          "title": "Cpg",
+          "type": "boolean"
+        },
+        "cfg": {
+          "default": false,
+          "description": "Control Flow Graph (TrueBranch, FalseBranch, LoopBack, etc.)",
+          "title": "Cfg",
+          "type": "boolean"
+        },
+        "ssa": {
+          "default": false,
+          "description": "Static Single Assignment form with phi-nodes",
+          "title": "Ssa",
+          "type": "boolean"
+        },
+        "sbfl": {
+          "default": false,
+          "description": "Spectrum-Based Fault Localization (Ochiai/Tarantula) scores",
+          "title": "Sbfl",
+          "type": "boolean"
+        },
+        "z3": {
+          "default": false,
+          "description": "Z3 SMT proofs/invariants on pure-function slices",
+          "title": "Z3",
+          "type": "boolean"
+        },
+        "synthesis": {
+          "default": false,
+          "description": "E-graph candidate synthesis and SandboxRunner verification",
+          "title": "Synthesis",
+          "type": "boolean"
+        }
+      },
+      "title": "LanguageCapabilities",
+      "type": "object"
+    }
+  },
+  "description": "Mandatory base fields for every artifact written to .analysis_artifacts/.\n\nNode.js readers MUST verify snapshot_hash matches CURRENT.json before\nconsuming any artifact.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "description": "Schema version; incremented on breaking changes",
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "snapshot_hash": {
+      "description": "sha256 hex digest identifying the source snapshot",
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "base_snapshot_hash": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "For explain-impact: the base revision snapshot hash",
+      "title": "Base Snapshot Hash"
+    },
+    "analyzer_version": {
+      "description": "Semantic version of the analyzer that produced this artifact",
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Analyzer Version",
+      "type": "string"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage",
+      "description": "Analysis coverage scope and gaps"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/CapabilitiesMatrix",
+      "description": "Per-language analysis capabilities available in this artifact"
+    }
+  },
+  "required": [
+    "snapshot_hash",
+    "analyzer_version",
+    "coverage"
+  ],
+  "title": "ArtifactHeader",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
